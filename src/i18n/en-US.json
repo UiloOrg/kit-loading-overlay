@@ -1,0 +1,16 @@
+{
+  "meta.title": "Loading overlay",
+  "meta.description": "Full-screen loading overlay with delay, minimum duration, scroll lock and an imperative API.",
+  "props.open": "Whether the overlay is visible.",
+  "props.text": "Text.",
+  "props.spinnerType": "Spinner type.",
+  "props.spinnerSize": "Spinner size.",
+  "props.background": "Mask background.",
+  "props.delay": "Delay in milliseconds to avoid flicker.",
+  "props.minDuration": "Minimum visible duration in milliseconds.",
+  "props.mask": "Whether the mask is shown.",
+  "events.update:open": "Emitted when the open state changes.",
+  "events.closed": "Emitted when leaving finishes.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.ImperativeDemo": "Imperative API"
+}
