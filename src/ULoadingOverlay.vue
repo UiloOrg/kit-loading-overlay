@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { useScrollLock } from '@uilo/kit-overlay';
+import { useScrollLock, useZIndex } from '@uilo/kit-overlay';
+import { USpinner, type SpinnerExpose, type SpinnerProps } from '@uilo/kit-spinner';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
+
+import { mergeSubProps } from './sub-components';
 
 import type { Emits, Props } from './loading.types';
 
@@ -10,10 +13,22 @@ const props = withDefaults(defineProps<Props>(), {
   delay: 0,
   minDuration: 0,
   mask: true,
+  inline: false,
+  subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
 
 const visible = ref(false);
+const rootEl = ref<HTMLElement | null>(null);
+const spinnerRef = ref<SpinnerExpose | null>(null);
+
+const spinnerProps = computed<Partial<SpinnerProps>>(() =>
+  mergeSubProps(
+    props.subComponents?.spinner?.props,
+    { variant: props.spinnerType, size: props.spinnerSize },
+    ['variant', 'size'],
+  ),
+);
 let showTimer: ReturnType<typeof setTimeout> | null = null;
 let hideTimer: ReturnType<typeof setTimeout> | null = null;
 let shownAt = 0;
@@ -55,26 +70,48 @@ watch(
   { immediate: true },
 );
 
-useScrollLock(computed(() => visible.value && props.mask));
+useScrollLock(computed(() => visible.value && props.mask && !props.inline));
+const zIndex = useZIndex(
+  'feedback',
+  computed(() => visible.value),
+);
+const overlayStyle = computed<Record<string, string | number> | undefined>(() => {
+  const style: Record<string, string | number> = {};
+  if (props.mask && props.background) style.background = props.background;
+  if (zIndex.value !== undefined) style.zIndex = zIndex.value;
+  return Object.keys(style).length > 0 ? style : undefined;
+});
 
 onBeforeUnmount(clearTimers);
+
+defineExpose({
+  get root(): HTMLElement | null {
+    return rootEl.value;
+  },
+  get subComponents() {
+    return { spinner: spinnerRef.value };
+  },
+});
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="body" :disabled="inline">
     <div
       v-if="visible"
+      ref="rootEl"
       class="u-loading-overlay"
-      :class="{ 'u-loading-overlay--mask': mask }"
-      :style="mask && background ? { background } : undefined"
+      :class="{ 'u-loading-overlay--mask': mask, 'is-inline': inline }"
+      :style="overlayStyle"
       role="status"
       aria-live="polite"
       :aria-busy="true"
     >
-      <div class="u-loading-overlay__content">
-        <span
-          class="u-loading__spinner"
-          :class="[`u-loading__spinner--${spinnerType}`, `u-loading__spinner--${spinnerSize}`]"
+      <div class="u-loading-overlay__content" :class="{ 'is-maskless': !mask }">
+        <USpinner
+          ref="spinnerRef"
+          class="u-loading-overlay__spinner"
+          :class="{ 'is-maskless': !mask }"
+          v-bind="spinnerProps"
           aria-hidden="true"
         />
         <span v-if="text" class="u-loading-overlay__text">{{ text }}</span>
@@ -87,7 +124,7 @@ onBeforeUnmount(clearTimers);
 .u-loading-overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--uilo-z-overlay, 2000);
+  z-index: var(--uilo-z-feedback, 4000);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -95,6 +132,11 @@ onBeforeUnmount(clearTimers);
 
 .u-loading-overlay--mask {
   background: rgb(0 0 0 / 32%);
+}
+
+.u-loading-overlay.is-inline {
+  position: absolute;
+  z-index: 1;
 }
 
 .u-loading-overlay__content {
@@ -108,71 +150,25 @@ onBeforeUnmount(clearTimers);
   font-size: var(--uilo-font-size-13);
 }
 
-.u-loading__spinner {
-  display: inline-block;
-  border-radius: var(--uilo-radius-full);
+.u-loading-overlay__content.is-maskless {
+  color: var(--uilo-color-text-primary);
 }
 
-.u-loading__spinner--line {
-  width: 32px;
-  height: 32px;
-  border: 3px solid rgb(255 255 255 / 30%);
+:global(.u-loading-overlay .u-spinner--line) {
+  border-color: rgb(255 255 255 / 30%);
   border-top-color: var(--uilo-color-text-inverse);
-  animation: u-loading-spin 0.8s linear infinite;
 }
 
-.u-loading__spinner--point {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  background: var(--uilo-color-text-inverse);
-  animation: u-loading-pulse 1s ease-in-out infinite;
+:global(.u-loading-overlay .u-spinner--line.is-maskless) {
+  border-color: var(--uilo-color-border-strong);
+  border-top-color: var(--uilo-color-action-primary);
 }
 
-.u-loading__spinner--point::before,
-.u-loading__spinner--point::after {
-  position: absolute;
-  top: 0;
-  width: 8px;
-  height: 8px;
-  content:;
-  background: var(--uilo-color-text-inverse);
-  border-radius: var(--uilo-radius-full);
-  opacity: 0.5;
+:global(.u-loading-overlay .u-spinner--point) {
+  color: var(--uilo-color-text-inverse);
 }
 
-.u-loading__spinner--point::before {
-  left: calc(-1 * var(--uilo-space-4));
-}
-
-.u-loading__spinner--point::after {
-  left: var(--uilo-space-4);
-}
-
-.u-loading__spinner--sm {
-  transform: scale(0.75);
-}
-
-.u-loading__spinner--lg {
-  transform: scale(1.25);
-}
-
-@keyframes u-loading-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes u-loading-pulse {
-  50% {
-    opacity: 0.4;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-loading__spinner--line,
-  .u-loading__spinner--point {
-    animation: none;
-  }
+:global(.u-loading-overlay .u-spinner--point.is-maskless) {
+  color: var(--uilo-color-action-primary);
 }
 </style>

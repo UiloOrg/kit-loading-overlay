@@ -26,7 +26,7 @@ describe('ULoadingOverlay', () => {
     expect(overlay?.getAttribute('role')).toBe('status');
     expect(overlay?.getAttribute('aria-busy')).toBe('true');
     expect(document.querySelector('.u-loading-overlay__text')?.textContent).toBe('加载中');
-    expect(document.querySelector('.u-loading__spinner--point')).not.toBeNull();
+    expect(document.querySelector('.u-spinner--point')).not.toBeNull();
   });
 
   it('延迟显示避免闪烁', async () => {
@@ -78,5 +78,22 @@ describe('命令式加载', () => {
     await vi.waitFor(() => {
       expect(document.querySelector('.u-loading-overlay')).toBeNull();
     });
+  });
+});
+
+describe('ULoadingOverlay subComponents API', () => {
+  it('配置内部 spinner 并暴露实例', async () => {
+    const wrapper = mount(ULoadingOverlay, {
+      props: {
+        open: true,
+        inline: true,
+        subComponents: { spinner: { props: { color: 'var(--uilo-color-state-danger)' } } },
+      },
+    });
+    await vi.waitFor(() => expect(wrapper.find('.u-spinner').exists()).toBe(true));
+    const spinner = wrapper.find('.u-spinner').element as HTMLElement;
+    expect(spinner.style.borderTopColor).toBe('var(--uilo-color-state-danger)');
+    const exposed = wrapper.vm as unknown as { subComponents: { spinner: unknown | null } };
+    expect(exposed.subComponents.spinner).toBeTruthy();
   });
 });

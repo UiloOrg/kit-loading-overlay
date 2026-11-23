@@ -12,5 +12,7 @@
   "events.update:open": "Emitted when the open state changes.",
   "events.closed": "Emitted when leaving finishes.",
   "examples.BasicDemo": "Basic usage",
-  "examples.ImperativeDemo": "Imperative API"
+  "examples.ImperativeDemo": "Imperative loading",
+  "examples.SubComponentsDemo": "Inner spinner config",
+  "props.subComponents": "Subcomponent configuration."
 }

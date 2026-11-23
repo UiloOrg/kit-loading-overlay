@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import type { OverlayHandle } from '@uilo/kit-overlay';
-import {
-  showLoadingOverlay,
-  type LoadingOverlayProps,
-} from '@uilo/kit-loading-overlay';
 import { onBeforeUnmount, ref } from 'vue';
 
+import { showLoadingOverlay, type LoadingOverlayProps } from '@uilo/kit-loading-overlay';
+
+import type { ImperativeHandle } from '@uilo/kit-overlay';
+
 const status = ref('空闲');
-let handle: OverlayHandle<LoadingOverlayProps> | null = null;
+let handle: ImperativeHandle<LoadingOverlayProps> | null = null;
 
 const start = (): void => {
   status.value = '加载中';
@@ -27,8 +26,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="demo-imperative">
-    <button type="button" @click="start">命令式加载</button>
-    <span class="demo-status">{{ status }}</span>
+    <section class="demo-item">
+      <h3 class="demo-item__title">命令式调用</h3>
+      <button type="button" @click="start">命令式加载</button>
+      <span class="demo-status">{{ status }}</span>
+    </section>
   </div>
 </template>
 
@@ -50,5 +52,20 @@ onBeforeUnmount(() => {
 .demo-status {
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>
