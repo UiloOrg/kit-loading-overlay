@@ -4,8 +4,6 @@ import { USpinner, type SpinnerExpose, type SpinnerProps } from '@uilo/kit-spinn
 import { mergeSubProps } from '@uilo/kit-sub-components';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
-import { internals } from './internals';
-
 import type { Emits, Props } from './loading.types';
 
 const props = withDefaults(defineProps<Props>(), {
@@ -24,11 +22,10 @@ const rootEl = ref<HTMLElement | null>(null);
 const spinnerRef = ref<SpinnerExpose | null>(null);
 
 const spinnerProps = computed<Partial<SpinnerProps>>(() =>
-  mergeSubProps(
-    props.subComponents?.spinner?.props,
-    { variant: props.spinnerType, size: props.spinnerSize },
-    internals.spinner.protectedProps,
-  ),
+  mergeSubProps(props.subComponents?.spinner?.props, {
+    variant: props.spinnerType,
+    size: props.spinnerSize,
+  }),
 );
 let showTimer: ReturnType<typeof setTimeout> | null = null;
 let hideTimer: ReturnType<typeof setTimeout> | null = null;
