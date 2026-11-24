@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { useScrollLock, useZIndex } from '@uilo/kit-overlay';
 import { USpinner, type SpinnerExpose, type SpinnerProps } from '@uilo/kit-spinner';
+import { mergeSubProps } from '@uilo/kit-sub-components';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 
-import { mergeSubProps } from './sub-components';
+import { internals } from './internals';
 
 import type { Emits, Props } from './loading.types';
 
@@ -26,7 +27,7 @@ const spinnerProps = computed<Partial<SpinnerProps>>(() =>
   mergeSubProps(
     props.subComponents?.spinner?.props,
     { variant: props.spinnerType, size: props.spinnerSize },
-    ['variant', 'size'],
+    internals.spinner.protectedProps,
   ),
 );
 let showTimer: ReturnType<typeof setTimeout> | null = null;
