@@ -1,6 +1,8 @@
 # ULoadingOverlay Loading overlay
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-loading-overlay/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Full-screen loading overlay with delay, minimum duration, scroll lock and an imperative API.
 
@@ -18,8 +20,9 @@ pnpm add @uilo/kit-loading-overlay
 
 ```vue
 <script setup lang="ts">
-import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 import { ref } from 'vue';
+
+import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 
 const open = ref(false);
 const lgOpen = ref(false);
@@ -109,18 +112,18 @@ const showMaskless = (): void => {
 
 ### Props
 
-| Prop             | Type                 | Default  | Description                                                                                           |
-| ---------------- | -------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `open?`          | `boolean`            | `—`      | Whether the overlay is visible.                                                                       |
-| `text?`          | `string`             | `—`      | Text.                                                                                                 |
-| `spinnerType?`   | `LoadingSpinnerType` | `'line'` | Spinner type.                                                                                         |
-| `spinnerSize?`   | `'sm'                | 'md'     | 'lg'`                                                                                                 | `'md'` | Spinner size. |
-| `background?`    | `string`             | `—`      | Mask background.                                                                                      |
-| `delay?`         | `number`             | `0`      | Delay in milliseconds to avoid flicker.                                                               |
-| `minDuration?`   | `number`             | `0`      | Minimum visible duration in milliseconds.                                                             |
-| `mask?`          | `boolean`            | `true`   | Whether the mask is shown.                                                                            |
-| `inline?`        | `boolean`            | `false`  | Render inline (no body teleport, no scroll lock), absolutely filling the nearest positioned ancestor. |
-| `subComponents?` | `SubComponents`      | `—`      | —                                                                                                     |
+| Prop             | Type                   | Default  | Description                                                                                           |
+| ---------------- | ---------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `open?`          | `boolean`              | `—`      | Whether the overlay is visible.                                                                       |
+| `text?`          | `string`               | `—`      | Text.                                                                                                 |
+| `spinnerType?`   | `LoadingSpinnerType`   | `'line'` | Spinner type.                                                                                         |
+| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`   | Spinner size.                                                                                         |
+| `background?`    | `string`               | `—`      | Mask background.                                                                                      |
+| `delay?`         | `number`               | `0`      | Delay in milliseconds to avoid flicker.                                                               |
+| `minDuration?`   | `number`               | `0`      | Minimum visible duration in milliseconds.                                                             |
+| `mask?`          | `boolean`              | `true`   | Whether the mask is shown.                                                                            |
+| `inline?`        | `boolean`              | `false`  | Render inline (no body teleport, no scroll lock), absolutely filling the nearest positioned ancestor. |
+| `subComponents?` | `SubComponents`        | `—`      | Subcomponent configuration.                                                                           |
 
 ### Events
 
@@ -128,6 +131,13 @@ const showMaskless = (): void => {
 | ------------- | ----------------- | ------------------------------------ |
 | `update:open` | `[open: boolean]` | Emitted when the open state changes. |
 | `closed`      | `[]`              | Emitted when leaving finishes.       |
+
+### Exposed API
+
+| Method          | Type                                 | Description |
+| --------------- | ------------------------------------ | ----------- |
+| `root`          | `HTMLElement \| null`                | —           |
+| `subComponents` | `{ spinner: SpinnerExpose \| null }` | —           |
 
 ### Type definitions
 

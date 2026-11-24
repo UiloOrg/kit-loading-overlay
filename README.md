@@ -1,6 +1,8 @@
 # ULoadingOverlay 全屏加载
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-loading-overlay/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 全屏加载遮罩：延迟显示、最短时长、滚动锁与命令式 API。
 
@@ -18,8 +20,9 @@ pnpm add @uilo/kit-loading-overlay
 
 ```vue
 <script setup lang="ts">
-import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 import { ref } from 'vue';
+
+import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 
 const open = ref(false);
 const lgOpen = ref(false);
@@ -109,18 +112,18 @@ const showMaskless = (): void => {
 
 ### 属性
 
-| 属性             | 类型                 | 默认值   | 说明                                                                      |
-| ---------------- | -------------------- | -------- | ------------------------------------------------------------------------- |
-| `open?`          | `boolean`            | `—`      | 是否显示。                                                                |
-| `text?`          | `string`             | `—`      | 文案。                                                                    |
-| `spinnerType?`   | `LoadingSpinnerType` | `'line'` | 指示形态。                                                                |
-| `spinnerSize?`   | `'sm'                | 'md'     | 'lg'`                                                                     | `'md'` | 指示尺寸。 |
-| `background?`    | `string`             | `—`      | 遮罩背景色。                                                              |
-| `delay?`         | `number`             | `0`      | 延迟显示的毫秒数，避免闪烁。                                              |
-| `minDuration?`   | `number`             | `0`      | 最短展示毫秒数，避免闪断。                                                |
-| `mask?`          | `boolean`            | `true`   | 是否显示遮罩。                                                            |
-| `inline?`        | `boolean`            | `false`  | 是否内联渲染（不挂载到 body、不锁滚动），使用绝对定位铺满最近的定位父级。 |
-| `subComponents?` | `SubComponents`      | `—`      | 内部组件配置。                                                            |
+| 属性             | 类型                   | 默认值   | 说明                                                                      |
+| ---------------- | ---------------------- | -------- | ------------------------------------------------------------------------- |
+| `open?`          | `boolean`              | `—`      | 是否显示。                                                                |
+| `text?`          | `string`               | `—`      | 文案。                                                                    |
+| `spinnerType?`   | `LoadingSpinnerType`   | `'line'` | 指示形态。                                                                |
+| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`   | 指示尺寸。                                                                |
+| `background?`    | `string`               | `—`      | 遮罩背景色。                                                              |
+| `delay?`         | `number`               | `0`      | 延迟显示的毫秒数，避免闪烁。                                              |
+| `minDuration?`   | `number`               | `0`      | 最短展示毫秒数，避免闪断。                                                |
+| `mask?`          | `boolean`              | `true`   | 是否显示遮罩。                                                            |
+| `inline?`        | `boolean`              | `false`  | 是否内联渲染（不挂载到 body、不锁滚动），使用绝对定位铺满最近的定位父级。 |
+| `subComponents?` | `SubComponents`        | `—`      | 内部组件配置。                                                            |
 
 ### 事件
 
@@ -128,6 +131,13 @@ const showMaskless = (): void => {
 | ------------- | ----------------- | -------------- |
 | `update:open` | `[open: boolean]` | 打开状态变化。 |
 | `closed`      | `[]`              | 离场完成。     |
+
+### 实例方法
+
+| 方法            | 类型                                 | 说明           |
+| --------------- | ------------------------------------ | -------------- |
+| `root`          | `HTMLElement \| null`                | 根元素。       |
+| `subComponents` | `{ spinner: SpinnerExpose \| null }` | 内部组件实例。 |
 
 ### 类型定义
 
