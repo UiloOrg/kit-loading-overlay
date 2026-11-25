@@ -1,22 +1,22 @@
-# ULoadingOverlay 全屏加载
+# ULoadingOverlay Loading overlay
 
-简体中文 | [English](https://github.com/UiloOrg/kit-loading-overlay/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-loading-overlay/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-全屏加载遮罩：延迟显示、最短时长、滚动锁与命令式 API。
+Full-screen loading overlay with delay, minimum duration, scroll lock and an imperative API.
 
-- 分类：反馈
-- 起始版本：0.1.1
-- 仓库：[UiloOrg/kit-loading-overlay](https://github.com/UiloOrg/kit-loading-overlay)
+- Category：Feedback
+- Since：0.1.1
+- Repository：[UiloOrg/kit-loading-overlay](https://github.com/UiloOrg/kit-loading-overlay)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-loading-overlay
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -53,25 +53,25 @@ const showMaskless = (): void => {
 <template>
   <div class="demo-loading">
     <section class="demo-item">
-      <h3 class="demo-item__title">基础遮罩</h3>
-      <button type="button" @click="show">显示加载</button>
-      <ULoadingOverlay v-model:open="open" text="加载中…" />
+      <h3 class="demo-item__title">Basic mask</h3>
+      <button type="button" @click="show">Show loading</button>
+      <ULoadingOverlay v-model:open="open" text="Loading…" />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">大尺寸</h3>
-      <button type="button" @click="showLg">显示 lg 加载</button>
+      <h3 class="demo-item__title">Large size</h3>
+      <button type="button" @click="showLg">Show large loading</button>
       <ULoadingOverlay
         v-model:open="lgOpen"
-        text="加载中…"
+        text="Loading…"
         :delay="80"
         :min-duration="300"
         spinner-size="lg"
       />
     </section>
     <section class="demo-item">
-      <h3 class="demo-item__title">无遮罩</h3>
-      <button type="button" @click="showMaskless">显示无遮罩加载</button>
-      <ULoadingOverlay v-model:open="masklessOpen" text="加载中…" :mask="false" />
+      <h3 class="demo-item__title">Maskless</h3>
+      <button type="button" @click="showMaskless">Show maskless loading</button>
+      <ULoadingOverlay v-model:open="masklessOpen" text="Loading…" :mask="false" />
     </section>
   </div>
 </template>
@@ -102,48 +102,48 @@ const showMaskless = (): void => {
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `ImperativeDemo.vue`：命令式加载
-- `SubComponentsDemo.vue`：指示器内部配置
+- `BasicDemo.en-US.vue`: Basic usage
+- `ImperativeDemo.en-US.vue`: Imperative loading
+- `SubComponentsDemo.en-US.vue`: Inner spinner config
 
 ## API
 
-### 属性
+### Props
 
-| 属性             | 类型                   | 默认值   | 说明                                                                      |
-| ---------------- | ---------------------- | -------- | ------------------------------------------------------------------------- |
-| `open?`          | `boolean`              | `—`      | 是否显示。                                                                |
-| `text?`          | `string`               | `—`      | 文案。                                                                    |
-| `spinnerType?`   | `LoadingSpinnerType`   | `'line'` | 指示形态。                                                                |
-| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`   | 指示尺寸。                                                                |
-| `background?`    | `string`               | `—`      | 遮罩背景色。                                                              |
-| `delay?`         | `number`               | `0`      | 延迟显示的毫秒数，避免闪烁。                                              |
-| `minDuration?`   | `number`               | `0`      | 最短展示毫秒数，避免闪断。                                                |
-| `mask?`          | `boolean`              | `true`   | 是否显示遮罩。                                                            |
-| `inline?`        | `boolean`              | `false`  | 是否内联渲染（不挂载到 body、不锁滚动），使用绝对定位铺满最近的定位父级。 |
-| `subComponents?` | `SubComponents`        | `—`      | 内部组件配置。                                                            |
+| Prop             | Type                   | Default  | Description                                                                                           |
+| ---------------- | ---------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
+| `open?`          | `boolean`              | `—`      | Whether the overlay is visible.                                                                       |
+| `text?`          | `string`               | `—`      | Text.                                                                                                 |
+| `spinnerType?`   | `LoadingSpinnerType`   | `'line'` | Spinner type.                                                                                         |
+| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`   | Spinner size.                                                                                         |
+| `background?`    | `string`               | `—`      | Mask background.                                                                                      |
+| `delay?`         | `number`               | `0`      | Delay in milliseconds to avoid flicker.                                                               |
+| `minDuration?`   | `number`               | `0`      | Minimum visible duration in milliseconds.                                                             |
+| `mask?`          | `boolean`              | `true`   | Whether the mask is shown.                                                                            |
+| `inline?`        | `boolean`              | `false`  | Render inline (no body teleport, no scroll lock), absolutely filling the nearest positioned ancestor. |
+| `subComponents?` | `SubComponents`        | `—`      | Subcomponent configuration.                                                                           |
 
-### 事件
+### Events
 
-| 事件          | 参数              | 说明           |
-| ------------- | ----------------- | -------------- |
-| `update:open` | `[open: boolean]` | 打开状态变化。 |
-| `closed`      | `[]`              | 离场完成。     |
+| Event         | Payload           | Description                          |
+| ------------- | ----------------- | ------------------------------------ |
+| `update:open` | `[open: boolean]` | Emitted when the open state changes. |
+| `closed`      | `[]`              | Emitted when leaving finishes.       |
 
-### 实例方法
+### Exposed API
 
-| 方法            | 类型                                 | 说明           |
-| --------------- | ------------------------------------ | -------------- |
-| `root`          | `HTMLElement \| null`                | 根元素。       |
-| `subComponents` | `{ spinner: SpinnerExpose \| null }` | 内部组件实例。 |
+| Method          | Type                                 | Description |
+| --------------- | ------------------------------------ | ----------- |
+| `root`          | `HTMLElement \| null`                | —           |
+| `subComponents` | `{ spinner: SpinnerExpose \| null }` | —           |
 
-### 类型定义
+### Type definitions
 
 #### `LoadingSpinnerType`
 
-加载指示形态。
+Loading spinner type.
 
 ```ts
 'line' | 'point';
@@ -153,14 +153,14 @@ const showMaskless = (): void => {
 
 内部组件配置。
 
-| 字段       | 类型                 | 默认值 | 说明           |
-| ---------- | -------------------- | ------ | -------------- |
-| `spinner?` | `LoadingSpinnerPart` | `—`    | 内部加载指示。 |
+| Field      | Type                 | Default | Description    |
+| ---------- | -------------------- | ------- | -------------- |
+| `spinner?` | `LoadingSpinnerPart` | `—`     | 内部加载指示。 |
 
 #### `LoadingSpinnerPart`
 
 内部加载指示配置。
 
-| 字段     | 类型                    | 默认值 | 说明         |
-| -------- | ----------------------- | ------ | ------------ |
-| `props?` | `Partial<SpinnerProps>` | `—`    | 指示 props。 |
+| Field    | Type                    | Default | Description  |
+| -------- | ----------------------- | ------- | ------------ |
+| `props?` | `Partial<SpinnerProps>` | `—`     | 指示 props。 |
