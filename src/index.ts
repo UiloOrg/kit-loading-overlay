@@ -7,4 +7,4 @@ export type {
   Props as LoadingOverlayProps,
   SubComponents as LoadingOverlaySubComponents,
   LoadingSpinnerType,
-} from './loading.types';
+} from './ULoadingOverlay.vue';

@@ -23,6 +23,6 @@
 ## 强制
 
 - 一个包只导出一个可独立使用的 UI 组件；不得把加载块或其他组件并回本包。
-- 中文是唯一源：TSDoc 与 `src/meta.ts` 写中文；英文只写 `src/i18n/en-US.json`。
+- 中文是唯一源：TSDoc 写中文；中文文案写 `src/i18n/zh-CN.json`，英文写 `src/i18n/en-US.json`；必要元数据（`name`/`since`/`examplesOrder`）在 `package.json` 的 `uilo`。
 - 组件内不得硬编码用户可见文案；文案走 props / slots。
 - 只消费 `--uilo-*` token；测试放 `tests/`。
