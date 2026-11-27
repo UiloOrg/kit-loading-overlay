@@ -5,15 +5,27 @@ import type { SpinnerExpose, SpinnerProps } from '@uilo/kit-spinner';
  * @en Loading spinner type. */
 export type LoadingSpinnerType = 'line' | 'point';
 
-/** 内部加载指示配置。 */
+/**
+ * 内部加载指示配置。
+ * @en Internal loading indicator configuration.
+ */
 export interface LoadingSpinnerPart {
-  /** 指示 props。 */
+  /**
+   * 指示 props。
+   * @en Indicator props.
+   */
   props?: Partial<SpinnerProps>;
 }
 
-/** 内部组件配置。 */
+/**
+ * 内部组件配置。
+ * @en Internal component configuration.
+ */
 export interface SubComponents {
-  /** 内部加载指示。 */
+  /**
+   * 内部加载指示。
+   * @en Internal loading indicator.
+   */
   spinner?: LoadingSpinnerPart;
 }
 
@@ -65,7 +77,10 @@ export interface Props {
    * @en Render inline (no body teleport, no scroll lock), absolutely filling the nearest positioned ancestor.
    */
   inline?: boolean;
-  /** 内部组件配置。 */
+  /**
+   * 内部组件配置。
+   * @en Internal component configuration.
+   */
   subComponents?: SubComponents;
 }
 

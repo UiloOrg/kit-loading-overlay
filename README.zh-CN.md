@@ -9,6 +9,7 @@
 - 分类：反馈
 - 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-loading-overlay](https://github.com/UiloOrg/kit-loading-overlay)
+- 文档：[uilo.dev/zh-CN/components/loading-overlay](https://uilo.dev/zh-CN/components/loading-overlay)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-loading-overlay
 ```
 
 ## 使用
+
+```ts
+import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -102,11 +111,109 @@ const showMaskless = (): void => {
 </style>
 ```
 
-## 示例
+### 命令式加载
 
-- `BasicDemo.vue`：基础用法
-- `ImperativeDemo.vue`：命令式加载
-- `SubComponentsDemo.vue`：指示器内部配置
+```vue
+<script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue';
+
+import { showLoadingOverlay, type LoadingOverlayProps } from '@uilo/kit-loading-overlay';
+
+import type { ImperativeHandle } from '@uilo/kit-overlay';
+
+const status = ref('空闲');
+let handle: ImperativeHandle<LoadingOverlayProps> | null = null;
+
+const start = (): void => {
+  status.value = '加载中';
+  handle = showLoadingOverlay({ text: '命令式加载…', spinnerType: 'point' });
+  setTimeout(() => {
+    handle?.close();
+    handle = null;
+    status.value = '已完成';
+  }, 1200);
+};
+
+onBeforeUnmount(() => {
+  handle?.destroy();
+  handle = null;
+});
+</script>
+
+<template>
+  <div class="demo-imperative">
+    <section class="demo-item">
+      <h3 class="demo-item__title">命令式调用</h3>
+      <button type="button" @click="start">命令式加载</button>
+      <span class="demo-status">{{ status }}</span>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.demo-imperative {
+  display: flex;
+  gap: var(--uilo-space-3);
+  align-items: center;
+}
+
+.demo-imperative button {
+  padding: var(--uilo-space-2) var(--uilo-space-3);
+  cursor: pointer;
+  background: var(--uilo-color-bg-subtle);
+  border: 1px solid var(--uilo-color-border-default);
+  border-radius: var(--uilo-radius-md);
+}
+
+.demo-status {
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
+
+### 指示器内部配置
+
+```vue
+<script setup lang="ts">
+import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
+</script>
+
+<template>
+  <div class="loading-sub">
+    <ULoadingOverlay
+      open
+      inline
+      text="内部 spinner 配置"
+      :sub-components="{ spinner: { props: { color: 'var(--uilo-color-state-danger)' } } }"
+    />
+  </div>
+</template>
+
+<style scoped>
+.loading-sub {
+  position: relative;
+  min-height: 160px;
+  border: 1px solid var(--uilo-color-border-subtle);
+  border-radius: var(--uilo-radius-md);
+}
+</style>
+```
 
 ## API
 
