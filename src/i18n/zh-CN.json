@@ -1,6 +1,19 @@
 {
   "meta.title": "全屏加载",
   "meta.description": "全屏加载遮罩：延迟显示、最短时长、滚动锁与命令式 API。",
+  "props.open": "是否显示。",
+  "props.text": "文案。",
+  "props.label": "无文案时的可访问名称。",
+  "props.spinnerType": "指示形态。",
+  "props.spinnerSize": "指示尺寸。",
+  "props.background": "遮罩背景色。",
+  "props.delay": "延迟显示毫秒数，避免闪烁。",
+  "props.minDuration": "最短展示毫秒数，避免闪断。",
+  "props.mask": "是否显示遮罩。",
+  "props.inline": "是否内联渲染（不挂载到 body、不锁滚动）。",
+  "props.subComponents": "内部组件配置。",
+  "events.update:open": "打开状态变化。",
+  "events.closed": "离场完成。",
   "examples.ImperativeDemo": "命令式加载",
   "examples.SubComponentsDemo": "指示器内部配置"
 }

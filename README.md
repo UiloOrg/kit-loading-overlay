@@ -219,18 +219,19 @@ import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 
 ### Props
 
-| Prop             | Type                   | Default  | Description                                                                                           |
-| ---------------- | ---------------------- | -------- | ----------------------------------------------------------------------------------------------------- |
-| `open?`          | `boolean`              | `—`      | Whether the overlay is visible.                                                                       |
-| `text?`          | `string`               | `—`      | Text.                                                                                                 |
-| `spinnerType?`   | `LoadingSpinnerType`   | `'line'` | Spinner type.                                                                                         |
-| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`   | Spinner size.                                                                                         |
-| `background?`    | `string`               | `—`      | Mask background.                                                                                      |
-| `delay?`         | `number`               | `0`      | Delay in milliseconds to avoid flicker.                                                               |
-| `minDuration?`   | `number`               | `0`      | Minimum visible duration in milliseconds.                                                             |
-| `mask?`          | `boolean`              | `true`   | Whether the mask is shown.                                                                            |
-| `inline?`        | `boolean`              | `false`  | Render inline (no body teleport, no scroll lock), absolutely filling the nearest positioned ancestor. |
-| `subComponents?` | `SubComponents`        | `—`      | Subcomponent configuration.                                                                           |
+| Prop             | Type                   | Default     | Description                                                                                           |
+| ---------------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `open?`          | `boolean`              | `—`         | Whether the overlay is visible.                                                                       |
+| `text?`          | `string`               | `—`         | Text.                                                                                                 |
+| `label?`         | `string`               | `'Loading'` | Accessible name when no text is provided.                                                             |
+| `spinnerType?`   | `LoadingSpinnerType`   | `'line'`    | Spinner type.                                                                                         |
+| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`      | Spinner size.                                                                                         |
+| `background?`    | `string`               | `—`         | Mask background.                                                                                      |
+| `delay?`         | `number`               | `0`         | Delay in milliseconds to avoid flicker.                                                               |
+| `minDuration?`   | `number`               | `0`         | Minimum visible duration in milliseconds.                                                             |
+| `mask?`          | `boolean`              | `true`      | Whether the mask is shown.                                                                            |
+| `inline?`        | `boolean`              | `false`     | Render inline (no body teleport, no scroll lock), absolutely filling the nearest positioned ancestor. |
+| `subComponents?` | `SubComponents`        | `—`         | Subcomponent configuration.                                                                           |
 
 ### Events
 

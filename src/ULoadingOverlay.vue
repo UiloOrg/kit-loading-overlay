@@ -39,6 +39,12 @@ export interface Props {
    * @en Text. */
   text?: string;
   /**
+   * 无文案时的可访问名称。
+   * @default 'Loading'
+   * @en Accessible name when no text is provided.
+   */
+  label?: string;
+  /**
    * 指示形态。
    * @default 'line'
    * @en Spinner type.
@@ -113,6 +119,7 @@ import { computed, onBeforeUnmount, ref, watch } from 'vue';
 const props = withDefaults(defineProps<Props>(), {
   spinnerType: 'line',
   spinnerSize: 'md',
+  label: 'Loading',
   delay: 0,
   minDuration: 0,
   mask: true,
@@ -207,6 +214,7 @@ defineExpose({
       role="status"
       aria-live="polite"
       :aria-busy="true"
+      :aria-label="text ? undefined : label"
     >
       <div class="u-loading-overlay__content" :class="{ 'is-maskless': !mask }">
         <USpinner

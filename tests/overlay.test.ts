@@ -40,6 +40,16 @@ describe('ULoadingOverlay', () => {
     });
   });
 
+  it('无文案时使用可访问名称', () => {
+    wrapper = mount(ULoadingOverlay, {
+      props: { open: true, label: '正在加载' },
+      attachTo: document.body,
+    });
+    expect(document.querySelector('.u-loading-overlay')?.getAttribute('aria-label')).toBe(
+      '正在加载',
+    );
+  });
+
   it('满足最短展示时长后才离场', async () => {
     wrapper = mount(ULoadingOverlay, {
       props: { open: true, minDuration: 60 },

@@ -219,18 +219,19 @@ import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 
 ### 属性
 
-| 属性             | 类型                   | 默认值   | 说明                                                                      |
-| ---------------- | ---------------------- | -------- | ------------------------------------------------------------------------- |
-| `open?`          | `boolean`              | `—`      | 是否显示。                                                                |
-| `text?`          | `string`               | `—`      | 文案。                                                                    |
-| `spinnerType?`   | `LoadingSpinnerType`   | `'line'` | 指示形态。                                                                |
-| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`   | 指示尺寸。                                                                |
-| `background?`    | `string`               | `—`      | 遮罩背景色。                                                              |
-| `delay?`         | `number`               | `0`      | 延迟显示的毫秒数，避免闪烁。                                              |
-| `minDuration?`   | `number`               | `0`      | 最短展示毫秒数，避免闪断。                                                |
-| `mask?`          | `boolean`              | `true`   | 是否显示遮罩。                                                            |
-| `inline?`        | `boolean`              | `false`  | 是否内联渲染（不挂载到 body、不锁滚动），使用绝对定位铺满最近的定位父级。 |
-| `subComponents?` | `SubComponents`        | `—`      | 内部组件配置。                                                            |
+| 属性             | 类型                   | 默认值      | 说明                                                                      |
+| ---------------- | ---------------------- | ----------- | ------------------------------------------------------------------------- |
+| `open?`          | `boolean`              | `—`         | 是否显示。                                                                |
+| `text?`          | `string`               | `—`         | 文案。                                                                    |
+| `label?`         | `string`               | `'Loading'` | 无文案时的可访问名称。                                                    |
+| `spinnerType?`   | `LoadingSpinnerType`   | `'line'`    | 指示形态。                                                                |
+| `spinnerSize?`   | `'sm' \| 'md' \| 'lg'` | `'md'`      | 指示尺寸。                                                                |
+| `background?`    | `string`               | `—`         | 遮罩背景色。                                                              |
+| `delay?`         | `number`               | `0`         | 延迟显示的毫秒数，避免闪烁。                                              |
+| `minDuration?`   | `number`               | `0`         | 最短展示毫秒数，避免闪断。                                                |
+| `mask?`          | `boolean`              | `true`      | 是否显示遮罩。                                                            |
+| `inline?`        | `boolean`              | `false`     | 是否内联渲染（不挂载到 body、不锁滚动），使用绝对定位铺满最近的定位父级。 |
+| `subComponents?` | `SubComponents`        | `—`         | 内部组件配置。                                                            |
 
 ### 事件
 
