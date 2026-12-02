@@ -115,8 +115,8 @@ import { useScrollLock, useZIndex } from '@uilo/kit-overlay';
 import { USpinner } from '@uilo/kit-spinner';
 import { mergeSubProps } from '@uilo/kit-sub-components';
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-
-const props = withDefaults(defineProps<Props>(), {
+import { useComponentProps } from '@uilo/kit-config';
+const rawProps = withDefaults(defineProps<Props>(), {
   spinnerType: 'line',
   spinnerSize: 'md',
   label: 'Loading',
@@ -127,7 +127,7 @@ const props = withDefaults(defineProps<Props>(), {
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
-
+const props = useComponentProps('ULoadingOverlay', rawProps);
 const visible = ref(false);
 const rootEl = ref<HTMLElement | null>(null);
 const spinnerRef = ref<SpinnerExpose | null>(null);

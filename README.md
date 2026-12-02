@@ -231,7 +231,7 @@ import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 | `minDuration?`   | `number`               | `0`         | Minimum visible duration in milliseconds.                    |
 | `mask?`          | `boolean`              | `true`      | Whether the mask is shown.                                   |
 | `inline?`        | `boolean`              | `false`     | Whether to render inline (no body teleport, no scroll lock). |
-| `subComponents?` | `SubComponents`        | `—`         | Subcomponent configuration.                                  |
+| `subComponents?` | `SubComponents`        | `{}`        | Subcomponent configuration.                                  |
 
 ### Events
 

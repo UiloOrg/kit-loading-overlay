@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as ULoadingOverlay } from './ULoadingOverlay.vue';
 export { showLoadingOverlay } from './loading';
 export type {

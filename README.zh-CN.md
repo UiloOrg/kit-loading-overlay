@@ -231,7 +231,7 @@ import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 | `minDuration?`   | `number`               | `0`         | 最短展示毫秒数，避免闪断。                                                |
 | `mask?`          | `boolean`              | `true`      | 是否显示遮罩。                                                            |
 | `inline?`        | `boolean`              | `false`     | 是否内联渲染（不挂载到 body、不锁滚动），使用绝对定位铺满最近的定位父级。 |
-| `subComponents?` | `SubComponents`        | `—`         | 内部组件配置。                                                            |
+| `subComponents?` | `SubComponents`        | `{}`        | 内部组件配置。                                                            |
 
 ### 事件
 
