@@ -272,3 +272,19 @@ import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 | 字段     | 类型                    | 默认值 | 说明         |
 | -------- | ----------------------- | ------ | ------------ |
 | `props?` | `Partial<SpinnerProps>` | `—`    | 指示 props。 |
+
+### 函数
+
+#### `showLoadingOverlay`
+
+```ts
+showLoadingOverlay(props?: Props): ImperativeHandle<Props>
+```
+
+命令式打开全屏加载；返回句柄，单例由调用方持有。
+
+| 参数     | 类型    | 默认值 | 说明 |
+| -------- | ------- | ------ | ---- |
+| `props?` | `Props` | `{}`   | —    |
+
+**返回值**：`ImperativeHandle<Props>`
