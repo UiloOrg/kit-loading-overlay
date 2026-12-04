@@ -234,7 +234,7 @@ defineExpose({
 .u-loading-overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--uilo-z-feedback, 4000);
+  z-index: var(--uilo-z-feedback);
   display: flex;
   align-items: center;
   justify-content: center;

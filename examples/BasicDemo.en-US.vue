@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
 import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
@@ -33,12 +34,12 @@ const showMaskless = (): void => {
   <div class="demo-loading">
     <section class="demo-item">
       <h3 class="demo-item__title">Basic mask</h3>
-      <button type="button" @click="show">Show loading</button>
+      <UButton variant="secondary" @click="show">Show loading</UButton>
       <ULoadingOverlay v-model:open="open" text="Loading…" />
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Large size</h3>
-      <button type="button" @click="showLg">Show large loading</button>
+      <UButton variant="secondary" @click="showLg">Show large loading</UButton>
       <ULoadingOverlay
         v-model:open="lgOpen"
         text="Loading…"
@@ -49,21 +50,13 @@ const showMaskless = (): void => {
     </section>
     <section class="demo-item">
       <h3 class="demo-item__title">Maskless</h3>
-      <button type="button" @click="showMaskless">Show maskless loading</button>
+      <UButton variant="secondary" @click="showMaskless">Show maskless loading</UButton>
       <ULoadingOverlay v-model:open="masklessOpen" text="Loading…" :mask="false" />
     </section>
   </div>
 </template>
 
 <style scoped>
-.demo-loading button {
-  padding: var(--uilo-space-2) var(--uilo-space-3);
-  cursor: pointer;
-  background: var(--uilo-color-bg-subtle);
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-md);
-}
-
 .demo-item {
   display: grid;
   justify-items: start;
