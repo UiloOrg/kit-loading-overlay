@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # ULoadingOverlay 全屏加载
 
 [English](https://github.com/UiloOrg/kit-loading-overlay/blob/main/README.md) | 简体中文
@@ -194,8 +201,8 @@ import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 <style scoped>
 .loading-sub {
   position: relative;
-  min-height: 160px;
-  border: 1px solid var(--uilo-color-border-subtle);
+  min-height: var(--uilo-size-160);
+  border: var(--uilo-size-1) solid var(--uilo-color-border-subtle);
   border-radius: var(--uilo-radius-md);
 }
 </style>
