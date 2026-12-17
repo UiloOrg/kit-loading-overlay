@@ -2,4 +2,13 @@ import { createApp, h } from 'vue';
 
 import BasicDemo from '../../examples/BasicDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
 createApp({ render: () => h(BasicDemo) }).mount('#app');
+
+if (new URLSearchParams(window.location.search).has('coverage')) {
+  const container = document.createElement('div');
+  container.id = 'coverage';
+  document.body.appendChild(container);
+  createApp(CoverageDemo).mount(container);
+}

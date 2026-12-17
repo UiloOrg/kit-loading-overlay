@@ -32,7 +32,7 @@ import { ULoadingOverlay } from '@uilo/kit-loading-overlay';
 
 ## 示例
 
-### 基础用法
+### BasicDemo
 
 ```vue
 <script setup lang="ts">
