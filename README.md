@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-loading-overlay/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Full-screen loading overlay with delay, minimum duration, scroll lock and an imperative API.
 
 - Category: Feedback
