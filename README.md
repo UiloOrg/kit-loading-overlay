@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-loading-overlay/blob/mai
 Full-screen loading overlay with delay, minimum duration, scroll lock and an imperative API.
 
 - Category: Feedback
-- Since: 0.1.1
 - Repository: [UiloOrg/kit-loading-overlay](https://github.com/UiloOrg/kit-loading-overlay)
 - Documentation: [uiloorg.github.io/kit/components/loading-overlay](https://uiloorg.github.io/kit/components/loading-overlay)
 

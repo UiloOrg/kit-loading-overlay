@@ -12,7 +12,6 @@
 全屏加载遮罩：延迟显示、最短时长、滚动锁与命令式 API。
 
 - 分类：反馈
-- 起始版本：0.1.1
 - 仓库：[UiloOrg/kit-loading-overlay](https://github.com/UiloOrg/kit-loading-overlay)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/loading-overlay](https://uiloorg.github.io/kit/zh-CN/components/loading-overlay)
 
