@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-loading-overlay",
   "version": "1.0.0",
-  "description": "全屏加载遮罩：延迟显示、最短时长、滚动锁与命令式 API",
+  "description": "Full-screen loading overlay with delayed display, minimum duration, scroll lock and imperative API",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
