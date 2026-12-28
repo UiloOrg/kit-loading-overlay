@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-loading-overlay",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Full-screen loading overlay with delayed display, minimum duration, scroll lock and imperative API",
   "type": "module",
   "main": "./dist/index.js",

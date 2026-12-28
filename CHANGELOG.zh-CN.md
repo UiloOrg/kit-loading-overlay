@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-loading-overlay/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-loading-overlay/compare/a5360eb282727b870696d137e257a07b8e3efa9b...v1.0.0) (2026-12-25)
 
 ### 新功能
 
@@ -7,6 +9,7 @@
 * **loading-overlay:** add accessible label and fix e2e trigger ([071d2d8](https://github.com/UiloOrg/kit-loading-overlay/commit/071d2d85a8301fdb7dacad180a50ac6689833fdb))
 * 同步组件实现、文档与测试 ([da022ea](https://github.com/UiloOrg/kit-loading-overlay/commit/da022ea42921b766510db7c5d1032f9ee6072c31))
 * 拆分独立加载展示组件 ([a5360eb](https://github.com/UiloOrg/kit-loading-overlay/commit/a5360eb282727b870696d137e257a07b8e3efa9b))
+* 接入 conventional-changelog 双语更新日志 ([f366c51](https://github.com/UiloOrg/kit-loading-overlay/commit/f366c518defc3da2c83cc90699eb580cae5e4f19))
 
 ### 缺陷修复
 
